@@ -1,0 +1,38 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<link href="./res/css/include/nav.css" rel="stylesheet" type="text/css">
+<nav>
+	<div class="nav_wrap">
+		<a href="<%= request.getContextPath() %>/">홈</a>
+		
+		<c:choose>
+			
+			<c:when test="${empty sessionScope.signinedAdminId}">
+				<a href="${pageContext.request.contextPath}/signup_form.mem">회원가입</a>
+				<a href="${pageContext.request.contextPath}/signin_form.mem">로그인</a>
+			</c:when>
+			
+			<c:otherwise>
+				<ul>
+					<li><a>My data</a>
+						<ul>
+							<li>
+								<a href="${pageContext.request.contextPath}/signout_confirm.mem">로그아웃</a>
+							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/modify.mem">회원정보 수정</a>
+							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/delete.mem">회원 탈퇴</a>
+							</li>
+						</ul>
+					
+					</li>
+				</ul>
+			</c:otherwise>
+			
+		</c:choose>
+		
+	</div>
+</nav>

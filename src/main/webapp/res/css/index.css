@@ -1,0 +1,14 @@
+section {
+	margin-left: 100px;
+
+    width: calc(100% - 250px);
+    min-height: calc(100vh - 220px);
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+section div.section_wrap {
+	margin-top: 200px;
+	text-align: center;
+}
