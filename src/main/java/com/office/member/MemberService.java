@@ -2,7 +2,6 @@ package com.office.member;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 public class MemberService {
 
@@ -64,6 +63,7 @@ public class MemberService {
 
 	public void selectMemberDto(HttpServletRequest request, HttpServletResponse response) {
 		
+//        int memNo = Integer.parseInt(request.getParameter("MemNo"));
 		String memId = request.getParameter("memId");
 		
 		MemberDto selectedMemberDto = memberDao.selectMemberDtoByMemId(memId);
@@ -74,104 +74,37 @@ public class MemberService {
 
 	public int modify(HttpServletRequest request, HttpServletResponse response) {
 		
-		HttpSession session = request.getSession(false);
-
-	    if (session == null) {
-	        System.out.println("SESSION IS NULL!!");
-	        return 0;
-	    }
-
-	    String memId =
-	        (String) session.getAttribute("signinedMemId");
-
-	    System.out.println("SESSION MEM ID = " + memId);
-
-	    if (memId == null || memId.isEmpty()) {
-	        System.out.println("MEM ID IS NULL!!");
-	        return 0;
-	    }
-
-	    String memPw = request.getParameter("memPw");
-	    String memPwAgain = request.getParameter("memPw_again");
-	    String memMail = request.getParameter("memMail");
-	    String memPhone = request.getParameter("memPhone");
-
-	    if (memPw == null || memPw.isEmpty()
-	            || !memPw.equals(memPwAgain)) {
-
-	        System.out.println("PASSWORD CHECK FAIL!!");
-	        return 0;
-	    }
-
-	    MemberDto memberDto =
-	        new MemberDto(memId, memPw, memMail, memPhone);
-
-	    int result = memberDao.update(memberDto);
-
-	    if (result > 0) {
-	        System.out.println("[MemberService] MODIFY SUCCESS!!");
-	    } else {
-	        System.out.println("[MemberService] MODIFY FAIL!!");
-	    }
-
-	    return result;
+//		int MemNo = Integer.parseInt(request.getParameter("memNo"));
+		String memId = request.getParameter("memId");
+		String memPw = request.getParameter("memPw");
+		String memMail = request.getParameter("memMail");
+		String memPhone = request.getParameter("memPhone");
+		
+		MemberDto memberDto = new MemberDto(memId, memPw, memMail, memPhone);
+		
+		memberDto.setMemId(memId);
+		
+		int result = memberDao.update(memberDto);
+		
+		if (result > 0) {
+			System.out.println("[MemberService] MODIFY SUCCESS!!");
+			
+		} else {
+			System.out.println("[MemberService] MODIFY FAIL!!");
+			
+		}
+		
+		return result;
 		
 	}
-	
+
 	public void deleteMemberDto(HttpServletRequest request, HttpServletResponse response) {
 		
-		HttpSession session = request.getSession();
-
-	    String memId =
-	        (String) session.getAttribute("signinedMemId");
-
-	    System.out.println("DELETE FORM SESSION ID = "
-	                       + session.getId());
-
-	    System.out.println("DELETE FORM MEM ID = " + memId);
-
-	    if (memId == null || memId.isEmpty()) {
-	        System.out.println("MEM ID IS NULL!!");
-	        return;
-	    }
-
-	    MemberDto selectedMemberDto =
-	        memberDao.selectMember(memId);
-
-	    request.setAttribute("selectedMemberDto", selectedMemberDto);
+		String memId = request.getParameter("memId");
 		
-	}
-
-	public int delete(HttpServletRequest request, HttpServletResponse response) {
+		int deletedMemberDto = memberDao.deleteMemberDtoByMemId(memId);
 		
-		HttpSession session = request.getSession(false);
-
-	    if (session == null) {
-	        System.out.println("DELETE SESSION IS NULL!!");
-	        return 0;
-	    }
-
-	    System.out.println("DELETE SESSION ID = " + session.getId());
-
-	    String memId =
-	        (String) session.getAttribute("signinedMemId");
-
-	    System.out.println("DELETE MEM ID = " + memId);
-
-	    if (memId == null || memId.isEmpty()) {
-	        System.out.println("MEM ID IS NULL!!");
-	        return 0;
-	    }
-
-	    int result = memberDao.delete(memId);
-
-	    if (result > 0) {
-	        System.out.println("[MemberService] DELETE SUCCESS!!");
-	    } else {
-	        System.out.println("[MemberService] DELETE FAIL!!");
-	    }
-
-	    return result;
+		request.setAttribute("deletedMemberDto", deletedMemberDto);
 	}
 	
 }

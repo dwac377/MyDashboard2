@@ -4,6 +4,6 @@
 
 	alert("MODIFY SUCCESS!!");
 	
-	location.href = "<%= request.getContextPath() %>/";
+	<%-- location.href = "<%= request.getContextPath() %>/modify_list.vac"; --%>
 	
 </script>

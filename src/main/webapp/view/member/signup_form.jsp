@@ -32,8 +32,6 @@
 				<br> 
 				<input class="basic_input" type="password" name="memPw" placeholder="Input new member PW!!">
 				<br> 
-				<input class="basic_input" type="password"name="memPw_again" placeholder="Input new member PW Again!!">
-				<br>
 				<input class="basic_input" type="email" name="memMail" placeholder="Input new member MAIL!!">
 				<br> 
 				<input class="basic_input" type="text" name="memPhone" placeholder="Input new member PHONE!!">

@@ -64,7 +64,6 @@ public class MemberController extends HttpServlet {
 				
 				HttpSession session = request.getSession();
 				session.setAttribute("signinedMemId", signinedMemId);
-				System.out.println("LOGIN SESSION ID = " + session.getAttribute("signinedMemId"));
 				session.setMaxInactiveInterval(60 * 30);
 				
 				nextPage = generateView("signin_ok");
@@ -103,61 +102,34 @@ public class MemberController extends HttpServlet {
 				System.out.println("[MemberController] MODIFY SUCCESS!!");
 				
 				nextPage = generateView("modify_result");
-				
 			} else {
 				System.out.println("[MemberController] MODIFY FAIL!!");
-				
-				nextPage = generateView("modify_form");
 			}
 			
 			break;
 			
 		case "/delete_form.mem":
-
-		    memberService = new MemberService(new MemberDao());
-
-		    memberService.deleteMemberDto(request, response);
-
-		    nextPage = generateView("delete_form");
-
-		    System.out.println("DELETE PAGE = " + nextPage);
+			
+			memberService = new MemberService(new MemberDao());
+			memberService.deleteMemberDto(request, response);
+			
+			nextPage = generateView("delete_form");
 			
 			break;
 			
 		case "/delete_confirm.mem":
 			
-			 System.out.println("DELETE CONFIRM REQUEST!!");
-
-			    memberService = new MemberService(new MemberDao());
-
-			    int resultForDelete =
-			        memberService.delete(request, response);
-
-			    if (resultForDelete > 0) {
-
-			        System.out.println("[MemberController] DELETE SUCCESS!!");
-
-			        request.getSession().invalidate();
-
-			        response.sendRedirect(request.getContextPath() + "/");
-
-			        return;
-
-			    } else {
-
-			        System.out.println("[MemberController] DELETE FAIL!!");
-
-			        nextPage = generateView("delete_form");
-
-			    }
-
-			    break;
+			System.out.println("[MemberController] DELETE SUCCESS!!");
+			request.getSession().invalidate();
+			nextPage = "/";
+			
+			break;
 			
 		}
 		
 		RequestDispatcher dispatcher = request.getRequestDispatcher(nextPage);
 		dispatcher.forward(request, response);
-
+		
 	}
 
 

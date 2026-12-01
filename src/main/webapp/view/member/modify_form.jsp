@@ -29,11 +29,28 @@
 				method="POST"
 				name="modify_form">
 				
-				<input type="hidden" name="memId" value="${selectedMemberDto.memId}" readonly>
+				<%-- pk값 
+				<input type="hidden" name="fvp_no" value="${selectedVaccinDto.fvp_no}"> --%>
 			
 				<input class="basic_input" type="password" name="memPw" value="${selectedMemberDto.memPw}" placeholder="Input new PW">
 				<br>
 				<input class="basic_input" type="password" name="memPw_again" value="${selectedMemberDto.memPw}" placeholder="Input new PW Again">
+				
+				<%-- 더미데이터 활용 시 문법 
+				<select class="basic_select" name="ss_number">
+					<option value="">-- 선택 --</option>
+					<option value="720520-1018547" 
+						<c:if test="${selectedVaccinDto.ss_number eq '720520-1018547'}">selected</c:if>>720520-1******</option>
+					<option value="710210-2084561" 
+						<c:if test="${selectedVaccinDto.ss_number eq '710210-2084561'}">selected</c:if>>710210-2******</option>
+					<option value="941230-1075214"
+						<c:if test="${selectedVaccinDto.ss_number eq '941230-1075214'}">selected</c:if>>941230-1******</option>
+					<option value="650215-2050128" 
+						<c:if test="${selectedVaccinDto.ss_number eq '650215-2050128'}">selected</c:if>>650215-2******</option>
+					<option value="800710-1025698" 
+						<c:if test="${selectedVaccinDto.ss_number eq '800710-1025698'}">selected</c:if>>800710-1******</option>
+				</select> --%>
+				
 				<br>
 				<input class="basic_input" type="email" name="memMail" value="${selectedMemberDto.memMail}" placeholder="Input new mail">
 				<br>
