@@ -22,8 +22,6 @@ public class MemberDao implements DatabaseInfo {
 			Class.forName(DRIVER);
 			
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-			
-			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 
 			// 디버깅 코드
 			System.out.println("접속 URL: " + conn.getMetaData().getURL());
