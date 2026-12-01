@@ -116,7 +116,72 @@ public class MemoDao implements DatabaseInfo{
 		
 		return dtos;
 	}
-	
-	
 
+	public MemoDto selectMemoByMemoNo(int memoNo, String memId) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		ResultSet rs = null;
+		
+		List<MemoDto> dtos = new ArrayList<MemoDto>(); 
+		
+		try {
+			
+			Class.forName(DRIVER);
+			
+			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			
+			String sql = "select * from tbl_memo "
+	                   + "where memId = ? "
+	                   + "order by memoNo desc";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setString(1, memId);
+			
+			rs = pstmt.executeQuery();
+			
+			while (rs.next()) {
+				
+				 int memoNo = rs.getInt("memoNo");
+		            String memberId = rs.getString("memId");
+		            String memoTitle = rs.getString("memoTitle");
+		            String memoContent = rs.getString("memoContent");
+		            String memoRegDate = rs.getString("memoRegDate");
+		            String memoModDate = rs.getString("memoModDate");
+
+		            MemoDto dto = new MemoDto(
+		                    memoNo,
+		                    memberId,
+		                    memoTitle,
+		                    memoContent,
+		                    memoRegDate,
+		                    memoModDate
+		            );
+
+		            dtos.add(dto);
+		        }
+				
+			
+			
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+		} finally {
+			
+			try {
+				
+				if(rs != null) rs.close();
+				if(pstmt != null) pstmt.close();
+				if(conn != null) conn.close();
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+			}
+		}
+		
+		return dtos;
+	}
+	
+	
 }

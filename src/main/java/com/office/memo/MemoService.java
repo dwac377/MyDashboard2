@@ -21,12 +21,10 @@ public class MemoService {
 		String memId = (String) request.getSession()
                 .getAttribute("signinedMemId");
 		
-		System.out.println("[MemoService] 세션 ID: " + memId);
+		if (memId == null) return -1;
 		
 		MemoDto dto = new MemoDto(memoTitle, memoWriteForm);
 		dto.setMemId(memId);
-		
-		System.out.println("[MemoService] DTO ID: " + dto.getMemId());
 		
 		int result = memoDao.insertNewMemo(dto);
 		
@@ -52,6 +50,14 @@ public class MemoService {
 		List<MemoDto> memoDtos = memoDao.selectMemosByMemId(memId);
 		
 		return memoDtos;
+	}
+
+	public MemoDto getMemoDetail(int memoNo, String memId) {
+		
+        MemoDto memoDto =
+                memoDao.selectMemoByMemoNo(memoNo, memId);
+        
+        return memoDto;
 	}
 	
 	

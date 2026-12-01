@@ -72,9 +72,20 @@ public class MemoController extends HttpServlet {
 			
 			nextPage = generateView("memo_list");
 			
-			
-			
 			break;	
+			
+		case "/memo_detail.memo":
+
+            int memoNo = Integer.parseInt(
+                    request.getParameter("memoNo"));
+
+            MemoDto memoDto = memoService.getMemoDetail(memoNo, memId);
+
+            request.setAttribute("memoDto", memoDto);
+
+            nextPage = generateView("memo_detail");
+
+            break;
 			
 			
 			
