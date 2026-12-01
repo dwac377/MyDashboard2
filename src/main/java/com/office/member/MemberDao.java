@@ -186,18 +186,18 @@ public class MemberDao implements DatabaseInfo {
 			String sql =  "update "
 						+ 	"tbl_member "
 						+ "set "
-						+ 	"memPw 	= ?, "
-						+ 	"memMail = ?, "
-						+ 	"memPhone = ? "
+						+ 	"memPw 		= ?, "
+						+ 	"memMail 		= ?, "
+						+ 	"memPhone 		= ?, "
 						+ "where "
 						+ 	"memId = ?";
 			
 			pstmt = conn.prepareStatement(sql);
 			
-			pstmt.setString(1, memberDto.getMemPw());
-	        pstmt.setString(2, memberDto.getMemMail());
-	        pstmt.setString(3, memberDto.getMemPhone());
-	        pstmt.setString(4, memberDto.getMemId());
+			pstmt.setString(1, memberDto.getMemId());
+			pstmt.setString(2, memberDto.getMemPw());
+			pstmt.setString(3, memberDto.getMemMail());
+			pstmt.setString(4, memberDto.getMemPhone());
 			
 			result = pstmt.executeUpdate();
 			
@@ -221,66 +221,10 @@ public class MemberDao implements DatabaseInfo {
 		return result;
 		
 	}
-	
-	public MemberDto selectMember(String memId) {
+
+	public int deleteMemberDtoByMemId(String memId) {
 		
-		Connection conn = null;
-	    PreparedStatement pstmt = null;
-	    ResultSet rs = null;
-
-	    MemberDto memberDto = null;
-
-	    try {
-
-	        Class.forName(DRIVER);
-
-	        conn = DriverManager.getConnection(
-	            URL, USERNAME, PASSWORD
-	        );
-
-	        String sql =
-	            "SELECT memId, memMail, memPhone "
-	          + "FROM tbl_member "
-	          + "WHERE memId = ?";
-
-	        pstmt = conn.prepareStatement(sql);
-
-	        pstmt.setString(1, memId);
-
-	        rs = pstmt.executeQuery();
-
-	        if (rs.next()) {
-
-	            memberDto = new MemberDto();
-
-	            memberDto.setMemId(rs.getString("memId"));
-	            memberDto.setMemMail(rs.getString("memMail"));
-	            memberDto.setMemPhone(rs.getString("memPhone"));
-
-	        }
-
-	    } catch (Exception e) {
-
-	        e.printStackTrace();
-
-	    } finally {
-
-	        try {
-	            if (rs != null) rs.close();
-	            if (pstmt != null) pstmt.close();
-	            if (conn != null) conn.close();
-
-	        } catch (Exception e2) {
-	            e2.printStackTrace();
-	        }
-	    }
-
-	    return memberDto;
-	}
-
-	public int delete(String memId) {
-		
-		Connection conn = null;
+        Connection conn = null;
         PreparedStatement pstmt = null;
         int result = -1;
         
@@ -318,5 +262,4 @@ public class MemberDao implements DatabaseInfo {
         }
         return result;
 	}
-
 }
