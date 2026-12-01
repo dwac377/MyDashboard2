@@ -42,13 +42,21 @@ public class MemoController extends HttpServlet {
 			
 			memoService = new MemoService(new MemoDao());
 			
-			int result = memoService.insertMemo(request, response);
-			
-			request.setAttribute("result", result);
+			int memoWriteresult = memoService.insertMemo(request, response);
+
+			request.setAttribute("result", memoWriteresult);
 			
 			nextPage = generateView("memo_write_confirm");
 			
 			break;
+			
+		case "/memo_list" :
+			
+			memoService = new MemoService(new MemoDao());
+			
+			int memoListResult = memoService.getMemoList(request, response);
+			
+			break;	
 			
 			
 			

@@ -19,8 +19,12 @@ public class MemoService {
 		String memId = (String) request.getSession()
                 .getAttribute("signinedMemId");
 		
+		System.out.println("[MemoService] 세션 ID: " + memId);
+		
 		MemoDto dto = new MemoDto(memoTitle, memoWriteForm);
 		dto.setMemId(memId);
+		
+		System.out.println("[MemoService] DTO ID: " + dto.getMemId());
 		
 		int result = memoDao.insertNewMemo(dto);
 		
@@ -38,6 +42,14 @@ public class MemoService {
 		
 		
 		return result;
+	}
+
+	public int getMemoList(HttpServletRequest request, HttpServletResponse response) {
+		
+		
+		
+		
+		return 0;
 	}
 	
 	

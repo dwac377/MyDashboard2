@@ -68,6 +68,11 @@ public class MemberController extends HttpServlet {
 				session.setAttribute("signinedMemId", signinedMemId);
 				session.setMaxInactiveInterval(60 * 30);
 				
+				// 디버깅
+				System.out.println("[MemberController] 세션 객체 ID: " + session.getId());
+				System.out.println("[MemberController] 회원 ID: "
+				        + session.getAttribute("signinedMemId"));
+				
 				nextPage = generateView("signin_ok");
 				
 			} else {
