@@ -63,7 +63,7 @@
 		
 		let form = document.modify_form;
 		alert('Change only the data you want to modify');
-		if (form.memPw.value !== '' || form.memMail.value !== '' || form.Phone.value === '') {
+		if (form.memPw.value !== '' || form.memMail.value !== '' || form.memPhone.value !== '') {
 			form.submit();
 			
 		} else {

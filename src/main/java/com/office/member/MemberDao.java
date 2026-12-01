@@ -188,16 +188,16 @@ public class MemberDao implements DatabaseInfo {
 						+ "set "
 						+ 	"memPw 		= ?, "
 						+ 	"memMail 		= ?, "
-						+ 	"memPhone 		= ?, "
+						+ 	"memPhone 		= ? "
 						+ "where "
 						+ 	"memId = ?";
 			
 			pstmt = conn.prepareStatement(sql);
 			
-			pstmt.setString(1, memberDto.getMemId());
-			pstmt.setString(2, memberDto.getMemPw());
-			pstmt.setString(3, memberDto.getMemMail());
-			pstmt.setString(4, memberDto.getMemPhone());
+			pstmt.setString(1, memberDto.getMemPw());
+			pstmt.setString(2, memberDto.getMemMail());
+			pstmt.setString(3, memberDto.getMemPhone());
+			pstmt.setString(4, memberDto.getMemId());
 			
 			result = pstmt.executeUpdate();
 			
