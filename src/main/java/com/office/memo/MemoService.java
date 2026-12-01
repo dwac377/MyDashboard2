@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
 
 public class MemoService {
 	
@@ -45,20 +46,41 @@ public class MemoService {
 	}
 
 
-	public List<MemoDto> getMemoList(String memId) {
+	public List<MemoDto> getMemoList(HttpServletRequest request, HttpServletResponse response) {
+		
+		HttpSession session = request.getSession();
+		String memId = (String) session.getAttribute("signinedMemId");
 		
 		List<MemoDto> memoDtos = memoDao.selectMemosByMemId(memId);
 		
 		return memoDtos;
 	}
+
+	public int memoDelete(HttpServletRequest request, HttpServletResponse response) {
+		
+		HttpSession session = request.getSession();
+		String memId = (String) session.getAttribute("signinedMemId");
+		
+		int memoNo = Integer.parseInt(request.getParameter("memoNo"));
+		
+		
+		int result = memoDao.memoDeleteByMemIdAndMemoNo(memId, memoNo);
+		
+		if (result > 0) {
+			
+			System.out.println("[MemoService] 삭제 완료");
+		} else {
+			
+			System.out.println("[MemoService] 삭제 실패");
+		}
+		
+		return result;
+	}
+
+
 	
 
-	public MemoDto getMemoDetail(int memoNo, String memId) {
-		
-        MemoDto memoDto = memoDao.selectMemoByMemoNo(memoNo, memId);
-        
-        return memoDto;
-	}
+
 	
 	
 

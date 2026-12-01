@@ -111,13 +111,11 @@ public class MemoDao implements DatabaseInfo{
 		return dtos;
 	}
 
-	public MemoDto selectMemoByMemoNo(int memoNo, String memId) {
+	public int memoDeleteByMemIdAndMemoNo(String memId, int memoNo) {
 		
 		Connection conn = null;
 		PreparedStatement pstmt = null;
-		ResultSet rs = null;
-		
-		List<MemoDto> dtos = new ArrayList<MemoDto>(); 
+		int result = -1;
 		
 		try {
 			
@@ -125,24 +123,16 @@ public class MemoDao implements DatabaseInfo{
 			
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 			
-			String sql = "select * from tbl_memo "
-	                   + "where memId = ? "
-	                   + "order by memoNo desc";
+			String sql = "delete from tbl_memo "
+						+ "where memoNo = ? "
+						+ "and memId = ?";
 			
 			pstmt = conn.prepareStatement(sql);
 			
-			pstmt.setString(1, memId);
+			pstmt.setInt(1, memoNo);
+			pstmt.setString(2, memId);
 			
-			rs = pstmt.executeQuery();
-			
-			while (rs.next()) {
-				int memoNo = rs.getInt("memoNo");
-				String memoTitle = rs.getString("memoTitle");
-				
-				
-		        }
-				
-			
+			result = pstmt.executeUpdate();
 			
 			
 		} catch (Exception e) {
@@ -151,7 +141,6 @@ public class MemoDao implements DatabaseInfo{
 			
 			try {
 				
-				if(rs != null) rs.close();
 				if(pstmt != null) pstmt.close();
 				if(conn != null) conn.close();
 				
@@ -160,8 +149,11 @@ public class MemoDao implements DatabaseInfo{
 			}
 		}
 		
-		return dtos;
+		
+		return result;
 	}
+
+
 	
 	
 }

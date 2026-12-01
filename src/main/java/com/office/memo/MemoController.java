@@ -33,8 +33,6 @@ public class MemoController extends HttpServlet {
 		
 		MemoService memoService = null;
 		String nextPage = null;
-		String memId;
-		HttpSession session;
 		
 		switch(command) {
 		
@@ -65,36 +63,32 @@ public class MemoController extends HttpServlet {
 			
 			memoService = new MemoService(new MemoDao());
 			
-			session = request.getSession();
-			memId = (String) session.getAttribute("signinedMemId");
-			
-			List<MemoDto> memoDtos = memoService.getMemoList(memId);
+			List<MemoDto> memoDtos = memoService.getMemoList(request, response);
 			
 			request.setAttribute("memoDtos", memoDtos);
 			
 			nextPage = generateView("memo_list");
 			
-			break;	
+			break;
 			
-		case "/memo_detail.memo":
+		case "memo_delete.memo" :
+			
 
-            int memoNo = Integer.parseInt(request.getParameter("memoNo"));
-            
-            session = request.getSession();
-            memId = (String) session.getAttribute("signinedMemId");
-
-            MemoDto memoDto = memoService.getMemoDetail(memoNo, memId);
-
-            request.setAttribute("memoDto", memoDto);
-
-            nextPage = generateView("memo_detail");
-
-            break;
+			
+			memoService = new MemoService(new MemoDao());
+			
+			int result = memoService.memoDelete(request, response);
+			
+			break;
 			
 			
+		case "memo_modify.memo" :
 			
 		
+			break;
 		}
+		
+		
 		
 		RequestDispatcher dispatcher = request.getRequestDispatcher(nextPage);
 		dispatcher.forward(request, response);

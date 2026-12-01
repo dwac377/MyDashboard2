@@ -11,6 +11,7 @@
     <meta charset="UTF-8">
 
     <jsp:include page="../include/title.jsp" />
+    <jsp:include page="../include/js/memo.jsp" />
 
     <link href="${pageContext.request.contextPath}/res/css/memo/memo.css"
           rel="stylesheet" type="text/css">
@@ -34,38 +35,52 @@
                 </c:when>
 
                 <c:otherwise>
+                    <ul class="memo_list">
+                        <c:forEach items="${memoDtos}" var="memoDto">
 
-                    <table class="memo_table">
+                        <li>
+                            <button type="button"
+                                    class="memo_title"
+                                    onclick="openMemo(this)">
 
-                        <thead>
-                            <tr>
-                                <th>메모 번호</th>
-                                <th>메모 제목</th>
-                                <th>메모 작성일</th>
-                            </tr>
-                        </thead>
+                            <c:out value="${memoDto.memoTitle}" />
 
-                        <tbody>
+                            </button>
 
-                            <c:forEach var="memoDto" items="${memoDtos}">
+                            <div class="memo_hidden" hidden>
 
-                                <tr>
-                                    <td>${memoDto.memoNo}</td>
-                                    <td>
-                                        <c:out value="${memoDto.memoTitle}" />
-                                    </td>
-                                    <td>${memoDto.memoRegDate}</td>
-                                </tr>
+                                <c:out value="${memoDto.memoContent}" />
 
-                            </c:forEach>
+                            </div>
+                            
+                        </li>
 
-                        </tbody>
+                        </c:forEach>
 
-                    </table>
+                    </ul>
 
                 </c:otherwise>
-
             </c:choose>
+
+
+            <!-- 메모 내용을 출력할 모달 팝업 -->
+            <dialog id="memoModal">
+
+                <!-- 클릭한 메모 제목 출력 영역 -->
+                <h2 id="modalTitle"></h2>
+
+                <!-- 클릭한 메모 본문 출력 영역 -->
+                <div id="modalContent"></div>
+
+                <!-- 팝업 닫기 버튼 -->
+                <button type="button"
+                        class="basic_button"
+                        onclick="closeMemo()">
+
+                    닫기
+                </button>
+
+            </dialog>
 
             <a class="memo_write_link"
                href="${pageContext.request.contextPath}/memo_write_form.memo">
