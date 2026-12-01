@@ -9,6 +9,8 @@
 <link href="${pageContext.request.contextPath}/res/css/index.css" rel="stylesheet" type="text/css">
 
 <link href="${pageContext.request.contextPath}/res/css/memo/memo.css" rel="stylesheet" type="text/css">
+
+<jsp:include page="../include/js/memo.jsp" />
     
 </head>
 <body>
@@ -23,7 +25,7 @@
 			<h1>이것은 메모장</h1>
 			<br>
 			<form 
-				action="<%= request.getContextPath() %>/memo_write_form.memo" 
+				action="<%= request.getContextPath() %>/memo_write_confirm.memo" 
 				method="POST" 
 				name="memo_write_form">
 				
@@ -33,7 +35,7 @@
                     name="memoContent"
                     placeholder="Input memoContent">
                 </textarea>
-                
+
 				<br><br>
 				<input class="basic_button" type="button" value="메모 업로드" onclick="memoWriteForm();">
 				&nbsp; &nbsp;

@@ -14,9 +14,13 @@ public class MemoService {
 	public int insertMemo(HttpServletRequest request, HttpServletResponse response) {
 		
 		String memoTitle = request.getParameter("memoTitle");
-		String memoWriteForm = request.getParameter("memo_write_form");
+		String memoWriteForm = request.getParameter("memoContent");
+		
+		String memId = (String) request.getSession()
+                .getAttribute("signinedMemId");
 		
 		MemoDto dto = new MemoDto(memoTitle, memoWriteForm);
+		dto.setMemId(memId);
 		
 		int result = memoDao.insertNewMemo(dto);
 		

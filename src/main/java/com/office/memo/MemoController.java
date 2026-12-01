@@ -36,19 +36,19 @@ public class MemoController extends HttpServlet {
 		case "/memo_write_form.memo" :
 			nextPage = generateView("memo_write_form");
 			
+			break;
+			
 		case "/memo_write_confirm.memo" :
 			
 			memoService = new MemoService(new MemoDao());
 			
 			int result = memoService.insertMemo(request, response);
 			
-//			if (result > 0) {
-//				
-//				nextPage = "ok";
-//			} else {
-//				
-//				nextPage = "ng";
-//			}
+			request.setAttribute("result", result);
+			
+			nextPage = generateView("memo_write_confirm");
+			
+			break;
 			
 			
 			

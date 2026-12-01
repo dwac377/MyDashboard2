@@ -16,16 +16,17 @@ public class MemoDao implements DatabaseInfo{
 		
 		try {
 			
-			Class.forName("DRIVER");
+			Class.forName(DRIVER);
 			
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 			
-			String sql = "insert into tbl_memo(memoTitle, memoContent) values(?,?)";
+			String sql = "insert into tbl_memo(memId, memoTitle, memoContent) values(?,?,?)";
 			
 			pstmt = conn.prepareStatement(sql);
 			
-			pstmt.setString(1, "memoTitle");
-			pstmt.setString(2, "memoContent");
+			pstmt.setString(1, dto.getMemId());
+			pstmt.setString(2, dto.getMemoTitle());
+			pstmt.setString(3, dto.getMemoContent());
 			
 			result = pstmt.executeUpdate();
 			
@@ -33,6 +34,7 @@ public class MemoDao implements DatabaseInfo{
 		} catch (Exception e) {
 			e.printStackTrace();
 		} finally {
+			
 			try {
 				
 				if(pstmt != null) pstmt.close();
