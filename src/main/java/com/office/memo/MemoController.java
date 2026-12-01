@@ -32,14 +32,16 @@ public class MemoController extends HttpServlet {
 		
 		switch(command) {
 		
-		case "/memo_form.jsp" :
+		case "/memo_form.memo" :
 			nextPage = generateView("memo_write_form");
 			
-		case "/memo_write_confirm" :
+		case "/memo_write_confirm.memo" :
 			
-			MemoService = new 
+			memoService = new MemoService(new MemoDao());
 			
-			int result = memberService.writeMemo(request, response);
+			
+			
+			
 		
 		}
 		

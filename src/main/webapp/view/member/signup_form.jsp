@@ -31,10 +31,12 @@
 				<input class="basic_input" type="text" name="memId" placeholder="Input new member ID!!">
 				<br> 
 				<input class="basic_input" type="password" name="memPw" placeholder="Input new member PW!!">
-				<br> 
+				<br>
+				<input class="basic_input" type="password" name="memPw_again" placeholder="Confirm password">
+				<br>
 				<input class="basic_input" type="email" name="memMail" placeholder="Input new member MAIL!!">
 				<br> 
-				<input class="basic_input" type="text" name="memPhone" placeholder="Input new member PHONE!!">
+				<input class="basic_input" type="text" name="memPhone" placeholder="Input new member PHOsNE!!">
 				<br><br>
 				<input class="basic_button" type="button" value="SIGN UP" onclick="signupForm();">
 				&nbsp; &nbsp;
