@@ -62,19 +62,39 @@
 		console.log("modifyForm() CALLED!!");
 		
 		let form = document.modify_form;
-		alert('Change only the data you want to modify');
-		if (form.memPw.value !== '' || form.memMail.value !== '' || form.Phone.value === '') {
-			form.submit();
+		if (form.memPw.value === '') {
+			alert('Input new passward!!');
+			form.memPw.focus();
+			
+		} else if (form.memMail.value === '') {
+			alert('Input new Mail!!');
+			form.memMail.focus();
+			
+		} else if (form.memPw.value !== form.memPw_again.value) {
+
+	        alert('Password does not match!!');
+	        form.memPw_again.focus();
+			
+		} else if (form.memPhone.value === '') {
+			alert('Input new Phone Number!!');
+			form.fvp_mail.focus();
 			
 		} else {
-			alert('Please Change data!!');
+			form.submit();
 			
 		}
 	}
 	
 	const deleteForm = () => {
-		alert('Delete data!!');
-		form.submit();
+		
+		console.log("deleteForm() CALLED!!");
+
+	    let form = document.delete_form;
+
+	    if (confirm('want delete?')) {
+	    	form.submit();
+	    }
+	        
 	}
 	
 </script>
