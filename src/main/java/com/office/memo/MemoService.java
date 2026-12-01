@@ -1,5 +1,7 @@
 package com.office.memo;
 
+import java.util.List;
+
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -44,12 +46,12 @@ public class MemoService {
 		return result;
 	}
 
-	public int getMemoList(HttpServletRequest request, HttpServletResponse response) {
+
+	public List<MemoDto> getMemoList(String memId) {
 		
+		List<MemoDto> memoDtos = memoDao.selectMemosByMemId(memId);
 		
-		
-		
-		return 0;
+		return memoDtos;
 	}
 	
 	

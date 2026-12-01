@@ -6,7 +6,10 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpSession;
+
 import java.io.IOException;
+import java.util.List;
 
 import com.office.member.MemberDao;
 import com.office.member.MemberService;
@@ -33,6 +36,12 @@ public class MemoController extends HttpServlet {
 		
 		switch(command) {
 		
+		case "/memo_home.memo" :
+			
+			nextPage = generateView("memo_home");
+			
+			break;
+		
 		case "/memo_write_form.memo" :
 			nextPage = generateView("memo_write_form");
 			
@@ -50,11 +59,20 @@ public class MemoController extends HttpServlet {
 			
 			break;
 			
-		case "/memo_list" :
+		case "/memo_list.memo" :
 			
 			memoService = new MemoService(new MemoDao());
 			
-			int memoListResult = memoService.getMemoList(request, response);
+			HttpSession session = request.getSession();
+			String memId = (String) session.getAttribute("signinedMemId");
+			
+			List<MemoDto> memoDtos = memoService.getMemoList(memId);
+			
+			request.setAttribute("memoDtos", memoDtos);
+			
+			nextPage = generateView("memo_list");
+			
+			
 			
 			break;	
 			
