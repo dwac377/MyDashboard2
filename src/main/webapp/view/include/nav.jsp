@@ -26,6 +26,12 @@
 							<li>
 								<a href="${pageContext.request.contextPath}/delete_form.mem">회원 탈퇴</a>
 							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/Create_todolist_form.lis">todo-list등록</a>
+							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/list_view.lis">todo-list보기</a>
+							</li>
 						</ul>
 					
 					</li>
