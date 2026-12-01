@@ -8,7 +8,7 @@
 		
 		<c:choose>
 			
-			<c:when test="${empty sessionScope.signinedAdminId}">
+			<c:when test="${empty sessionScope.signinedMemId}">
 				<a href="${pageContext.request.contextPath}/signup_form.mem">회원가입</a>
 				<a href="${pageContext.request.contextPath}/signin_form.mem">로그인</a>
 			</c:when>
@@ -24,7 +24,7 @@
 								<a href="${pageContext.request.contextPath}/modify.mem">회원정보 수정</a>
 							</li>
 							<li>
-								<a href="${pageContext.request.contextPath}/delete.mem">회원 탈퇴</a>
+								<a href="${pageContext.request.contextPath}/delete_form.mem">회원 탈퇴</a>
 							</li>
 						</ul>
 					
