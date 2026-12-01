@@ -31,11 +31,14 @@
 		// 3. 같은 li 내부에 숨겨진 메모 본문 가져오기
 		const content = memo.querySelector(".memo_hidden").textContent;
 
-		// 4. 팝업의 제목 영역에 메모 제목 대입
+		// 4. 팝업의 제목 출력
 		document.getElementById("modalTitle").textContent = title;
 
-		// 5. 팝업의 본문 영역에 메모 내용 대입
+		// 5. 팝업의 본문 출력
 		document.getElementById("modalContent").textContent = content;
+		
+		// 5. 선택한 메모 번호를 삭제
+		document.getElementById("deleteMemoNo").value = button.dataset.memoNo;
 
 		// 6. 모달 팝업 출력
 		document.getElementById("memoModal").showModal();
