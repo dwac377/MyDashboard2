@@ -5,6 +5,11 @@
 <head>
 <meta charset="UTF-8">
 <title>Insert title here</title>
+
+<link href="${pageContext.request.contextPath}/res/css/index.css" rel="stylesheet" type="text/css">
+
+<link href="${pageContext.request.contextPath}/res/css/memo/memo.css" rel="stylesheet" type="text/css">
+    
 </head>
 <body>
 
@@ -17,7 +22,6 @@
 			
 			<h1>이것은 메모장</h1>
 			<br>
-			
 			<form 
 				action="<%= request.getContextPath() %>/memo_write_form.memo" 
 				method="POST" 
@@ -25,7 +29,11 @@
 				
 				<input class="basic_input" type="text" name="memoTitle" placeholder="Input memoTitle">
 				<br> 
-				<input class="basic_input" type="text" name="memoContent" placeholder="Input memoContent">
+				<textarea class="basic_input"
+                    name="memoContent"
+                    placeholder="Input memoContent">
+                </textarea>
+                
 				<br><br>
 				<input class="basic_button" type="button" value="메모 업로드" onclick="memoWriteForm();">
 				&nbsp; &nbsp;

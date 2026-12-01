@@ -1,0 +1,72 @@
+/* 전체 메모 영역 */
+section {
+    grid-area: section;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    padding: 30px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* 메모 작성 영역 */
+section .section_wrap {
+    width: 100%;
+    max-width: 600px;
+
+    text-align: center;
+}
+
+/* 메모장 제목 */
+section h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* 입력 양식 */
+section form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* 제목 및 내용 입력란 */
+section .basic_input {
+    width: 100%;
+    padding: 12px;
+
+    border: 1px solid #dadada;
+    border-radius: 5px;
+
+    font-size: 16px;
+}
+
+/* 메모 내용 */
+section textarea {
+    height: 250px;
+    resize: vertical;
+    font-family: inherit;
+}
+
+/* 버튼 */
+section .basic_button {
+    width: 140px;
+    padding: 10px;
+}
+
+/* 기존 푸터 영역 유지 */
+footer {
+    width: 100%;
+}
+
+/* 기존 줄바꿈 태그 비활성화 */
+section form br {
+    display: none;
+}

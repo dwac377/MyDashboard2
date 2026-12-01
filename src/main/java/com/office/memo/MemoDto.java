@@ -9,9 +9,6 @@ public class MemoDto {
 	private String memoRegDate;
 	private String memoModDate;
 	
-	public MemoDto() {
-		// TODO Auto-generated constructor stub
-	}
 
 	public MemoDto(int memoNo, String memId, String memoTitle, String memoContent, String memoRegDate,
 			String memoModDate) {
@@ -23,6 +20,12 @@ public class MemoDto {
 		this.memoRegDate = memoRegDate;
 		this.memoModDate = memoModDate;
 	}
+
+	public MemoDto(String memoTitle, String memoContent) {
+		this.memoTitle = memoTitle;
+		this.memoContent = memoContent;
+	}
+
 
 	public int getMemoNo() {
 		return memoNo;

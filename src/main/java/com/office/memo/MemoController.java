@@ -1,5 +1,6 @@
 package com.office.memo;
 
+import jakarta.servlet.RequestDispatcher;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -32,18 +33,30 @@ public class MemoController extends HttpServlet {
 		
 		switch(command) {
 		
-		case "/memo_form.memo" :
+		case "/memo_write_form.memo" :
 			nextPage = generateView("memo_write_form");
 			
 		case "/memo_write_confirm.memo" :
 			
 			memoService = new MemoService(new MemoDao());
 			
+			int result = memoService.insertMemo(request, response);
+			
+//			if (result > 0) {
+//				
+//				nextPage = "ok";
+//			} else {
+//				
+//				nextPage = "ng";
+//			}
 			
 			
 			
 		
 		}
+		
+		RequestDispatcher dispatcher = request.getRequestDispatcher(nextPage);
+		dispatcher.forward(request, response);
 		
 	}
 	
@@ -58,8 +71,6 @@ public class MemoController extends HttpServlet {
 	protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 		
 		request.setCharacterEncoding("UTF-8");
-		doGet(request, response);
-		
 		doGet(request, response);
 	}
 
