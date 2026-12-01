@@ -23,6 +23,13 @@ public class MemberDao implements DatabaseInfo {
 			
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
 			
+			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+
+			// 디버깅 코드
+			System.out.println("접속 URL: " + conn.getMetaData().getURL());
+			System.out.println("접속 DB: " + conn.getCatalog());
+			System.out.println("접속 계정: " + conn.getMetaData().getUserName());
+			
 			String sql =  "select "
 						+ 	"count(*) cnt "
 						+ "from "

@@ -40,6 +40,8 @@ public class MemberController extends HttpServlet {
 			memberService = new MemberService(new MemberDao());
 			int resultForSignupConfirm = memberService.signupConfirm(request, response);
 			
+			System.out.println("회원가입 결과: " + resultForSignupConfirm);
+			
 			if (resultForSignupConfirm > 0) {
 				nextPage = generateView("signup_ok");
 			} else {
