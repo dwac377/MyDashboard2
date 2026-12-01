@@ -25,7 +25,7 @@
     <section>
         <div class="section_wrap">
 
-            <h1>나의 메모 목록</h1>
+            <h1>메모 목록</h1>
 
             <c:choose>
 
@@ -39,9 +39,9 @@
 
                         <thead>
                             <tr>
-                                <th>번호</th>
-                                <th>제목</th>
-                                <th>작성일</th>
+                                <th>메모 번호</th>
+                                <th>메모 제목</th>
+                                <th>메모 작성일</th>
                             </tr>
                         </thead>
 

@@ -51,11 +51,11 @@ public class MemoService {
 		
 		return memoDtos;
 	}
+	
 
 	public MemoDto getMemoDetail(int memoNo, String memId) {
 		
-        MemoDto memoDto =
-                memoDao.selectMemoByMemoNo(memoNo, memId);
+        MemoDto memoDto = memoDao.selectMemoByMemoNo(memoNo, memId);
         
         return memoDto;
 	}

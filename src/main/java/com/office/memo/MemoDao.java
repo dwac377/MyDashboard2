@@ -76,24 +76,18 @@ public class MemoDao implements DatabaseInfo{
 			rs = pstmt.executeQuery();
 			
 			while (rs.next()) {
-				
-				 int memoNo = rs.getInt("memoNo");
-		            String memberId = rs.getString("memId");
-		            String memoTitle = rs.getString("memoTitle");
-		            String memoContent = rs.getString("memoContent");
-		            String memoRegDate = rs.getString("memoRegDate");
-		            String memoModDate = rs.getString("memoModDate");
+				int memoNo = rs.getInt("memoNo");
+		        String memberId = rs.getString("memId");
+		        String memoTitle = rs.getString("memoTitle");
+		        String memoContent = rs.getString("memoContent");
+		        String memoRegDate = rs.getString("memoRegDate");
+		        String memoModDate = rs.getString("memoModDate");
 
-		            MemoDto dto = new MemoDto(
-		                    memoNo,
-		                    memberId,
-		                    memoTitle,
-		                    memoContent,
-		                    memoRegDate,
-		                    memoModDate
-		            );
+		         MemoDto dto = new MemoDto(
+		        		 memoNo, memId, memoTitle,
+		        		 memoContent, memoRegDate, memoModDate);
 
-		            dtos.add(dto);
+		         dtos.add(dto);
 		        }
 				
 			
@@ -142,24 +136,10 @@ public class MemoDao implements DatabaseInfo{
 			rs = pstmt.executeQuery();
 			
 			while (rs.next()) {
+				int memoNo = rs.getInt("memoNo");
+				String memoTitle = rs.getString("memoTitle");
 				
-				 int memoNo = rs.getInt("memoNo");
-		            String memberId = rs.getString("memId");
-		            String memoTitle = rs.getString("memoTitle");
-		            String memoContent = rs.getString("memoContent");
-		            String memoRegDate = rs.getString("memoRegDate");
-		            String memoModDate = rs.getString("memoModDate");
-
-		            MemoDto dto = new MemoDto(
-		                    memoNo,
-		                    memberId,
-		                    memoTitle,
-		                    memoContent,
-		                    memoRegDate,
-		                    memoModDate
-		            );
-
-		            dtos.add(dto);
+				
 		        }
 				
 			
