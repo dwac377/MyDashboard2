@@ -22,11 +22,6 @@ public class MemberDao implements DatabaseInfo {
 			Class.forName(DRIVER);
 			
 			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
-
-			// 디버깅 코드
-			System.out.println("접속 URL: " + conn.getMetaData().getURL());
-			System.out.println("접속 DB: " + conn.getCatalog());
-			System.out.println("접속 계정: " + conn.getMetaData().getUserName());
 			
 			String sql =  "select "
 						+ 	"count(*) cnt "
@@ -145,8 +140,6 @@ public class MemberDao implements DatabaseInfo {
 				String memPw = rs.getString("memPw");
 				String memMail = rs.getString("memMail");
 				String memPhone = rs.getString("memPhone");
-//				String memRegDate = rs.getString("memRegDate");
-//				String memModDate = rs.getString("memModDate");
 				
 				MemberDto dto = new MemberDto(memId, memPw, memMail, memPhone);
 				

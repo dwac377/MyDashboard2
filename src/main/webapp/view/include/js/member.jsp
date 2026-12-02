@@ -73,8 +73,15 @@
 	}
 	
 	const deleteForm = () => {
-		alert('Delete data!!');
-		form.submit();
+		
+		console.log("deleteForm() CALLED!!");
+
+	    let form = document.delete_form;
+
+	    if (confirm('want Delete?')) {
+	        form.submit();
+	    }
+	    
 	}
 	
 </script>

@@ -27,17 +27,61 @@
 								<a href="${pageContext.request.contextPath}/delete_form.mem">회원 탈퇴</a>
 							</li>
 							<li>
-								<a href="${pageContext.request.contextPath}/Create_todolist_form.lis">todo-list등록</a>
+								<br>
+							</li>
+						</ul>	
+					</li>
+							
+					<li><a>To do list</a>
+						<ul>
+							<li>
+								<a href="${pageContext.request.contextPath}/todolist_Write_form.lis">todo-list등록</a>
 							</li>
 							<li>
 								<a href="${pageContext.request.contextPath}/list_view.lis">todo-list보기</a>
 							</li>
 							<li>
+
 								<a href="${pageContext.request.contextPath}/memo_home.memo">메모장</a>
 							</li>
+							<li>
+								<br>
+							</li>
 						</ul>
-					
+					</li>		
+							
+					<li><a>Diary</a>
+						<ul>
+							<li>
+								<a href="${pageContext.request.contextPath}/write_form.diary">다이어리 쓰기</a>
+							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/list.diary">다이어리 목록</a>
+							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/delete.diary">다이어리 삭제</a>
+							</li>
+							<li>
+								<br>
+							</li>
+						</ul>
 					</li>
+					<li><a>hairsalon reservation</a>
+						<ul>
+							<li>
+								<a href="${pageContext.request.contextPath}/hairsalon_reservation_form.res">미용실 예약하기</a>
+							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/hairsalon_reservation_confirm.res">미용실 예약 확인</a>
+							</li>
+							<li>
+								<br>
+							</li>
+						</ul>
+					</li>				
+							
+					
+					
 				</ul>
 			</c:otherwise>
 			

@@ -1,0 +1,375 @@
+/* 전체 영역 */
+
+.section_wrap {
+    width: 100%;
+    max-width: 900px;
+    margin: 80px auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+
+/* 제목 */
+
+.section_wrap h1 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    color: #333333;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+
+/* 목록 카드 영역 */
+
+.article_warp {
+    max-width: 550px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+
+/* 테이블 */
+
+.article_warp table {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+
+/* 테이블 헤더 */
+
+.article_warp thead th {
+    padding: 16px;
+    background: #f2f3f5;
+    color: #444444;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+}
+
+.article_warp thead th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+.article_warp thead th:last-child {
+    border-radius: 0 10px 10px 0;
+    width: 65px;
+}
+
+
+/* 목록 행*/
+
+.article_warp tbody td {
+    padding: 17px 16px;
+    border-bottom: 1px solid #eeeeee;
+    font-size: 15px;
+    color: #555555;
+}
+
+/* 마지막 행 */
+.article_warp tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* 마우스 오버 효과*/
+
+.article_warp tbody tr:hover {
+    background: #f8f9fa;
+}
+
+
+/* 체크박스 위치*/
+
+.article_warp tbody td:last-child {
+    text-align: center;
+}
+
+
+/* 체크박스 기본 디자인*/
+
+.article_warp input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 21px;
+    height: 21px;
+
+    border: 2px solid #d1d5db;
+    border-radius: 6px;
+
+    background: #ffffff;
+    cursor: pointer;
+    vertical-align: middle;
+
+    transition: all 0.2s ease;
+}
+
+
+/* 체크했을 때*/
+
+.article_warp input[type="checkbox"]:checked {
+    background-color: #9ca3af;
+    border-color: #9ca3af;
+    position: relative;
+}
+
+
+/* 체크 표시 */
+
+.article_warp input[type="checkbox"]:checked::after {
+    content: "✓";
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+
+    position: absolute;
+    left: 3px;
+    top: -1px;
+}
+
+
+/* 체크박스 마우스 오버 */
+
+.article_warp input[type="checkbox"]:hover {
+    border-color: #9ca3af;
+}
+
+
+/* 관리 버튼 영역*/
+
+.article_warp tbody td.btn_area {
+    text-align: center;
+    white-space: nowrap;
+    padding: 12px 8px;
+}
+
+/* 공통 버튼 디자인 */
+.btn_modify,
+.btn_delete {
+    display: inline-block;
+
+    padding: 7px 13px;
+    margin: 0 3px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+/* 수정 버튼 */
+.btn_modify {
+    background: #eeeeee;
+    color: #555555;
+    border: 1px solid #dddddd;
+}
+
+.btn_modify:hover {
+    background: #dcdcdc;
+    color: #333333;
+}
+
+/* 삭제 버튼 */
+.btn_delete {
+    background: #f5f5f5;
+    color: #888888;
+    border: 1px solid #dddddd;
+}
+
+.btn_delete:hover {
+    background: #e2e2e2;
+    color: #333333;
+}
+
+/* 각 열의 너비 */
+.article_warp table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+.article_warp th:nth-child(1),
+.article_warp td:nth-child(1) {
+    width: 50%;
+}
+
+.article_warp th:nth-child(2),
+.article_warp td:nth-child(2) {
+    width: 15%;
+    text-align: center;
+}
+
+.article_warp th:nth-child(3),
+.article_warp td:nth-child(3) {
+    width: 35%;
+}
+
+/* 완료 제목 중앙 정렬 */
+.article_warp thead th:nth-child(2) {
+    text-align: center;
+}
+
+/* 체크박스 중앙 정렬 */
+.article_warp tbody td:nth-child(2) {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.article_warp tbody td:nth-child(2) input[type="checkbox"] {
+    display: block;
+    margin: 0 auto;
+}
+
+
+/* 수정 폼 영역 */
+
+.article_warp form {
+    width: 100%;
+}
+
+.article_warp form table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.article_warp form thead th {
+    text-align: center;
+    border-radius: 10px;
+}
+
+/* 수정할 내용 입력창 */
+
+.article_warp form input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #555555;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.article_warp form input[type="text"]:focus {
+    border-color: #9ca3af;
+}
+
+/* 수정 및 취소 버튼 영역 */
+
+.modify_btn_area {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+/* 버튼 공통 */
+
+.modify_btn_area button,
+.modify_btn_area a {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* 수정 완료 버튼 */
+
+.modify_btn_area .btn_modify {
+    background: #eeeeee;
+    color: #555555;
+    border: 1px solid #dddddd;
+}
+
+.modify_btn_area .btn_modify:hover {
+    background: #dcdcdc;
+    color: #333333;
+}
+
+/* 취소 버튼 */
+
+.modify_btn_area .btn_delete {
+    background: #f5f5f5;
+    color: #888888;
+    border: 1px solid #dddddd;
+}
+
+.modify_btn_area .btn_delete:hover {
+    background: #e2e2e2;
+    color: #333333;
+}
+
+
+/* TO-DO LIST 작성 폼 */
+.write_form {
+    width: 100%;
+}
+
+.write_form table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.write_form thead th {
+    text-align: center;
+    border-radius: 10px;
+}
+
+.write_form tbody td {
+    padding: 15px 0;
+}
+
+.write_form .basic_input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #555;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.write_form .basic_input:focus {
+    border-color: #9ca3af;
+}
+
+.write_btn_area {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.write_btn_area .basic_button {
+    min-width: 90px;
+    padding: 9px 18px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #eee;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.write_btn_area .basic_button:hover {
+    background: #dcdcdc;
+    color: #333;
+}
