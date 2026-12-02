@@ -41,15 +41,8 @@
 								<a href="${pageContext.request.contextPath}/list_view.lis">todo-list보기</a>
 							</li>
 							<li>
-								<br>
-							</li>
-						</ul> 
-					</li>
-					
-					<li><a>MeMo</a>
-						<ul>
-							<li>
-								<a href="${pageContext.request.contextPath}/memo_write_form.memo">메모 쓰기</a>
+
+								<a href="${pageContext.request.contextPath}/memo_home.memo">메모장</a>
 							</li>
 							<li>
 								<br>
