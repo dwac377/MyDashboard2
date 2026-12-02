@@ -72,7 +72,20 @@
 								<br>
 							</li>
 						</ul>
-					</li>		
+					</li>
+					<li><a>hairsalon reservation</a>
+						<ul>
+							<li>
+								<a href="${pageContext.request.contextPath}/hairsalon_reservation_form.res">미용실 예약하기</a>
+							</li>
+							<li>
+								<a href="${pageContext.request.contextPath}/hairsalon_reservation_confirm.res">미용실 예약 확인</a>
+							</li>
+							<li>
+								<br>
+							</li>
+						</ul>
+					</li>				
 							
 					
 					
