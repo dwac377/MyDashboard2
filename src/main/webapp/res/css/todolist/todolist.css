@@ -373,3 +373,29 @@
     background: #dcdcdc;
     color: #333;
 }
+
+
+/* 기존 카드 디자인은 유지하고 긴 내용과 좁은 영역의 넘침만 보완 */
+section {
+    grid-area: section;
+    min-width: 0;
+    overflow: auto;
+}
+
+.article_warp tbody td:first-child {
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 900px) {
+    .article_warp {
+        padding: 20px;
+    }
+
+    .article_warp tbody td.btn_area {
+        white-space: normal;
+    }
+
+    .article_warp .btn_area a {
+        margin: 3px;
+    }
+}
