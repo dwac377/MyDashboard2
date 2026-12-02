@@ -4,7 +4,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<jsp:include page="../include/title.jsp" />
 
 <link href="${pageContext.request.contextPath}/res/css/memo/memo.css" rel="stylesheet" type="text/css">
 
@@ -27,18 +27,18 @@
 				method="POST" 
 				name="memo_write_form">
 				
-				<input class="basic_input" type="text" name="memoTitle" placeholder="Input memoTitle">
+				<input class="basic_input" type="text" name="memoTitle" placeholder="메모 제목 20자 이하만...">
 				<br> 
 				<textarea class="basic_input"
                     name="memoContent"
-                    placeholder="Input memoContent">
+                    placeholder="메모장 500자 이하만...">
                 </textarea>
 
 				<br><br>
 				<input class="basic_button" type="button" value="메모 업로드" onclick="memoWriteForm();">
 				&nbsp; &nbsp;
-				<input class="basic_button" type="reset" value="RESET">
-			</form>
+				<input class="basic_button" type="reset" value="내용 지우기">
+			</form>	
 			
 		</div>
 	</section>
