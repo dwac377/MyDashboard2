@@ -21,7 +21,7 @@
 	<section>
 		<div class="section_wrap">
 			
-			<h1>MODIFY FORM</h1>
+			<h1>DELETE FORM</h1>
 			<br>
 			
 			<form 

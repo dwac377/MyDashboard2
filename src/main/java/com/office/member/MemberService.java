@@ -16,10 +16,14 @@ public class MemberService {
 		
 		String memId = request.getParameter("memId");
 		String memPw = request.getParameter("memPw");
+		String memPwAgain = request.getParameter("memPw_again");
 		String memMail = request.getParameter("memMail");
 		String memPhone = request.getParameter("memPhone");
 		
 		boolean isMember = memberDao.isMember(memId);
+		if (memPw == null || !memPw.equals(memPwAgain)) {
+		    return 0;
+		}
 		
 		int result = 0;
 		if (!isMember) {
@@ -63,26 +67,29 @@ public class MemberService {
 
 	public void selectMemberDto(HttpServletRequest request, HttpServletResponse response) {
 		
-//        int memNo = Integer.parseInt(request.getParameter("MemNo"));
-		String memId = request.getParameter("memId");
-		
-		MemberDto selectedMemberDto = memberDao.selectMemberDtoByMemId(memId);
-		
-		request.setAttribute("selectedMemberDto", selectedMemberDto);
+		String memId = (String) request.getAttribute("signinedMemId");
+
+	    MemberDto selectedMemberDto = memberDao.selectMemberDtoByMemId(memId);
+
+	    request.setAttribute("selectedMemberDto", selectedMemberDto);
 		
 	}
 
 	public int modify(HttpServletRequest request, HttpServletResponse response) {
+
+		String memId = (String) request.getAttribute("signinedMemId");
 		
-//		int MemNo = Integer.parseInt(request.getParameter("memNo"));
-		String memId = request.getParameter("memId");
 		String memPw = request.getParameter("memPw");
+		String memPwAgain = request.getParameter("memPw_again");
 		String memMail = request.getParameter("memMail");
 		String memPhone = request.getParameter("memPhone");
 		
-		MemberDto memberDto = new MemberDto(memId, memPw, memMail, memPhone);
+		if (memPw == null || memPw.isEmpty() ||
+			    !memPw.equals(memPwAgain)) {
+			    return 0;
+			}
 		
-		memberDto.setMemId(memId);
+		MemberDto memberDto = new MemberDto(memId, memPw, memMail, memPhone);
 		
 		int result = memberDao.update(memberDto);
 		
@@ -100,11 +107,26 @@ public class MemberService {
 
 	public void deleteMemberDto(HttpServletRequest request, HttpServletResponse response) {
 		
-		String memId = request.getParameter("memId");
+		String memId = (String) request.getAttribute("signinedMemId");
+
+	    MemberDto deletedMemberDto = memberDao.selectMemberDtoByMemId(memId);
+
+	    request.setAttribute("deletedMemberDto", deletedMemberDto);
+	}
+
+	public int delete(HttpServletRequest request, HttpServletResponse response) {
 		
-		int deletedMemberDto = memberDao.deleteMemberDtoByMemId(memId);
-		
-		request.setAttribute("deletedMemberDto", deletedMemberDto);
+	    String memId = (String) request.getAttribute("signinedMemId");
+
+	    int result = memberDao.deleteMemberDtoByMemId(memId);
+
+	    if (result > 0) {
+	        System.out.println("[MemberService] DELETE SUCCESS!!");
+	    } else {
+	        System.out.println("[MemberService] DELETE FAIL!!");
+	    }
+	    
+	    return result;
 	}
 	
 }
