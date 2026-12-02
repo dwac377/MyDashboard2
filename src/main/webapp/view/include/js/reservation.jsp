@@ -1,41 +1,44 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-    
+
 <script>
 
-	const registeForm = () => {
-	        console.log("registeForm()")
-	
-	        let form = document.registe_form;
-	        if(form.fvp_name.value === '') {
-	            alert('Input name !!');
-	            form.fvp_name.focus();
-	
-	        } else if (form.ss_number.value === '') {
-	            alert('select social number !!');
-	            form.ss_number.focus();
-	
-	        } else if (form.fvp_mail.value === '') {
-	            alert('Input mail !!');
-	            form.fvp_mail.focus();
-	
-	        } else if (form.fvp_phone.value === '') {
-	            alert('Input phone !!');
-				form.fvp_phone.focus();
-	
-	        } else if (form.fv_location_no.value === '') {
-				alert('select location no!!');
-				form.fv_location_no.focus();
-				
-			} else if (form.fv_type.value === '') {
-				alert('select type !!');
-				form.fv_type.focus();
-				
-			} else {
-				form.submit();
-				
-			}
-	        
-	     }
+    const reservationForm = () => {
+
+        console.log("reservationForm()");
+
+        let form = document.reservation_form;
+
+        // 미용실 선택 확인
+        if (form.hairSalonName.value === '') {
+
+            alert('미용실을 선택해 주세요.');
+            form.hairSalonName.focus();
+
+        }
+
+        // 예약 스타일 선택 확인
+        else if (form.heirType.value === '') {
+
+            alert('예약하실 스타일을 선택해 주세요.');
+            form.heirType.focus();
+
+        }
+
+        // 예약 시간 입력 확인
+        else if (form.resTime.value.trim() === '') {
+
+            alert('예약 시간을 입력해 주세요.');
+            form.resTime.focus();
+
+        }
+
+        // 모든 유효성 검사 통과
+        else {
+
+            form.submit();
+
+        }
+
+    }
 
 </script>
+

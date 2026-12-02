@@ -72,7 +72,7 @@
 								<a href="${pageContext.request.contextPath}/hairsalon_reservation_form.res">미용실 예약하기</a>
 							</li>
 							<li>
-								<a href="${pageContext.request.contextPath}/hairsalon_reservation_confirm.res">미용실 예약 확인</a>
+								<a href="${pageContext.request.contextPath}/hairsalon_reservation_view.res">미용실 예약 확인</a>
 							</li>
 							<li>
 								<br>

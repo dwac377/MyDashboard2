@@ -1,1 +1,259 @@
-@charset "UTF-8";
+
+/* ==============================
+   RESERVATION COMMON
+============================== */
+
+.reservation_section {
+    width: 100%;
+    min-height: 550px;
+    padding: 60px 20px;
+    box-sizing: border-box;
+    background-color: #f8f8f8;
+}
+
+.reservation_container {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+/* ==============================
+   RESERVATION FORM
+============================== */
+
+.reservation_header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.reservation_header h1 {
+    margin: 0 0 12px;
+    font-size: 25px;
+    color: #333333;
+}
+
+.reservation_header p {
+    margin: 0;
+    font-size: 14px;
+    color: #888888;
+}
+
+.reservation_form {
+    width: 100%;
+}
+
+.reservation_input_area {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.reservation_input_group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.reservation_input_group label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444444;
+}
+
+.reservation_select,
+.reservation_input {
+    width: 100%;
+    height: 46px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #333333;
+    outline: none;
+}
+
+.reservation_select:focus,
+.reservation_input:focus {
+    border-color: #777777;
+}
+
+.reservation_input::placeholder {
+    color: #aaaaaa;
+}
+
+/* ==============================
+   BUTTON
+============================== */
+
+.reservation_button_area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.reservation_button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 125px;
+    height: 44px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.reservation_submit {
+    background-color: #444444;
+    color: #ffffff;
+}
+
+.reservation_submit:hover {
+    background-color: #222222;
+}
+
+.reservation_reset {
+    background-color: #eeeeee;
+    color: #555555;
+}
+
+.reservation_reset:hover {
+    background-color: #dddddd;
+}
+
+/* ==============================
+   RESERVATION VIEW
+============================== */
+
+.reservation_result_container {
+    max-width: 550px;
+}
+
+.reservation_result_header {
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+.reservation_result_header h1 {
+    margin: 0 0 12px;
+    font-size: 25px;
+    color: #333333;
+}
+
+.reservation_result_header p {
+    margin: 0;
+    font-size: 14px;
+    color: #777777;
+}
+
+.reservation_result_info {
+    padding: 25px;
+    border-radius: 7px;
+    background-color: #f7f7f7;
+}
+
+.reservation_result_info h2 {
+    margin: 0 0 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dddddd;
+    font-size: 17px;
+    color: #333333;
+}
+
+.reservation_info_item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.reservation_info_item:last-child {
+    border-bottom: none;
+}
+
+.reservation_info_label {
+    font-size: 14px;
+    color: #888888;
+}
+
+.reservation_info_value {
+    font-size: 14px;
+    font-weight: bold;
+    color: #333333;
+    text-align: right;
+}
+
+.reservation_result_message {
+    margin: 25px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: #777777;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media screen and (max-width: 600px) {
+
+    .reservation_section {
+        padding: 30px 15px;
+    }
+
+    .reservation_container {
+        padding: 25px 20px;
+    }
+
+    .reservation_header h1,
+    .reservation_result_header h1 {
+        font-size: 21px;
+    }
+
+    .reservation_info_item {
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .reservation_info_value {
+        text-align: left;
+    }
+
+    .reservation_button {
+        min-width: 0;
+        flex: 1;
+    }
+
+}
+
+
+/* 예약 취소 버튼 */
+.reservation_cancel {
+    background-color: #b94a48;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+.reservation_cancel:hover {
+    background-color: #963b39;
+}
+
+/* 취소 form 정렬 */
+.reservation_button_area form {
+    display: inline-block;
+    margin: 0;
+}
+
