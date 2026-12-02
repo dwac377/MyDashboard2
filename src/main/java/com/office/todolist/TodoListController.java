@@ -28,7 +28,7 @@ public class TodoListController extends HttpServlet {
 
         switch (command) {
 
-        case "/Create_todolist_form.lis":
+        case "/todolist_Write_form.lis":
 
             nextPage = generateView("list_write_form");
 
