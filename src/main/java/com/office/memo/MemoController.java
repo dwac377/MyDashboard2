@@ -52,6 +52,12 @@ public class MemoController extends HttpServlet {
 			memoService = new MemoService(new MemoDao());
 			
 			int memoWriteresult = memoService.insertMemo(request, response);
+			
+			if (memoWriteresult > 0) {
+				
+				response.sendRedirect(contextPath + "/memo_list.memo");
+				return;
+			}
 
 			request.setAttribute("result", memoWriteresult);
 			
@@ -99,12 +105,34 @@ public class MemoController extends HttpServlet {
 		        return;
 		    }
 		    
+		case "/memo_modify.memo" : {
 			
+			memoService = new MemoService(new MemoDao());
 			
-//		case "/memo_modify.memo" :
-//			
-//		
-//			break;
+			int modifyResult = memoService.modifyMemoByMemIdAndMemoNo(request, response);
+			
+		    if (modifyResult > 0) {
+
+		        // 삭제 성공 시 메모 목록을 다시 요청 
+		    	// sendRedirect 지정된 URL로 새 요청을 보내는 메서드
+		        response.sendRedirect(contextPath + "/memo_list.memo");
+
+		        // Dispatcher가 실행되지 않도록 메서드 종료
+		        return;
+
+		    } else if (modifyResult == 0) {
+
+		        response.sendError(404, "삭제할 메모가 없습니다.");
+		        return;
+
+		    } else {
+
+		        response.sendError(500, "메모 삭제 실패");
+		        return;
+		    }
+			
+		}
+		    
 		}
 		
 		

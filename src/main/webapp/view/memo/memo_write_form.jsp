@@ -6,8 +6,6 @@
 <meta charset="UTF-8">
 <title>Insert title here</title>
 
-<link href="${pageContext.request.contextPath}/res/css/index.css" rel="stylesheet" type="text/css">
-
 <link href="${pageContext.request.contextPath}/res/css/memo/memo.css" rel="stylesheet" type="text/css">
 
 <jsp:include page="../include/js/memo.jsp" />

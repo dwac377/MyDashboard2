@@ -51,7 +51,7 @@ public class MemoDao implements DatabaseInfo{
 		return result;
 	}
 
-	public List<MemoDto> selectMemosByMemId(String memId) {
+	public List<MemoDto> selectMemosByMemId(String memberId) {
 		
 		Connection conn = null;
 		PreparedStatement pstmt = null;
@@ -71,13 +71,13 @@ public class MemoDao implements DatabaseInfo{
 			
 			pstmt = conn.prepareStatement(sql);
 			
-			pstmt.setString(1, memId);
+			pstmt.setString(1, memberId);
 			
 			rs = pstmt.executeQuery();
 			
 			while (rs.next()) {
 				int memoNo = rs.getInt("memoNo");
-		        String memberId = rs.getString("memId");
+		        String memId = rs.getString("memId");
 		        String memoTitle = rs.getString("memoTitle");
 		        String memoContent = rs.getString("memoContent");
 		        String memoRegDate = rs.getString("memoRegDate");
@@ -152,6 +152,52 @@ public class MemoDao implements DatabaseInfo{
 		
 		return result;
 	}
+
+	public int memModifyByMemIdAndMemoNo(MemoDto dto) {
+		
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int rs = -1;
+		 
+		
+		try {
+			
+			Class.forName(DRIVER);
+			
+			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			
+			String sql = "update tbl_memo "
+					+ "set memoTitle = ?, memoContent = ? "
+					+ "where memoNo = ? and memId = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setString(1, dto.getMemoTitle());
+			pstmt.setString(2, dto.getMemoContent());
+			pstmt.setInt(3, dto.getMemoNo());
+			pstmt.setString(4, dto.getMemId());
+			
+			rs = pstmt.executeUpdate();
+			
+			
+		} catch (Exception e) {
+			
+			e.printStackTrace();
+			
+		} finally {
+			
+			try {
+				if(pstmt != null) pstmt.close();
+				if(conn != null) conn.close();
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+			}
+		}
+		
+		return rs;
+	}
+
 
 
 	

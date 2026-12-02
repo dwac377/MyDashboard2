@@ -85,6 +85,36 @@ public class MemoService {
 		return result;
 	}
 
+	public int modifyMemoByMemIdAndMemoNo(HttpServletRequest request, HttpServletResponse response) {
+		
+		HttpSession session = request.getSession(false);
+		
+		if (session == null) return -1;
+		
+		String memoTitle = request.getParameter("memoTitle");
+		String memoWriteForm = request.getParameter("memoContent");
+		
+		String memId = (String) session.getAttribute("signinedMemId");
+		int memoNo = Integer.parseInt(request.getParameter("memoNo"));
+		
+		MemoDto dto = new MemoDto(memoNo, memId, memoTitle, memoWriteForm);
+		
+
+		
+		int result = memoDao.memModifyByMemIdAndMemoNo(dto);
+		
+		if (result > 0) {
+			
+			System.out.println("[MemoService] 수정 성공");
+		} else {
+			
+			System.out.println("[MemoService] 수정 실패");
+		}
+		
+		return result;
+		
+	}
+
 
 	
 

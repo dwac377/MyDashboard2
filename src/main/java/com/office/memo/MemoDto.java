@@ -20,11 +20,25 @@ public class MemoDto {
 		this.memoRegDate = memoRegDate;
 		this.memoModDate = memoModDate;
 	}
+	
+	
+
+	public MemoDto(int memoNo, String memId, String memoTitle, String memoContent) {
+		super();
+		this.memoNo = memoNo;
+		this.memId = memId;
+		this.memoTitle = memoTitle;
+		this.memoContent = memoContent;
+	}
+
+
 
 	public MemoDto(String memoTitle, String memoContent) {
 		this.memoTitle = memoTitle;
 		this.memoContent = memoContent;
 	}
+	
+	
 
 
 	public int getMemoNo() {
