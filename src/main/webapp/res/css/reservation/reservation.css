@@ -257,3 +257,20 @@
     margin: 0;
 }
 
+
+
+/* 기존 예약 카드 디자인 및 색상 유지 */
+section.reservation_section {
+    grid-area: section;
+    min-width: 0;
+    overflow: auto;
+}
+
+.reservation_info_value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.reservation_button_area {
+    flex-wrap: wrap;
+}
