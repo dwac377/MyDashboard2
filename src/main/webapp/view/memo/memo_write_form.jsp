@@ -31,8 +31,7 @@
 				<br> 
 				<textarea class="basic_input"
                     name="memoContent"
-                    placeholder="메모장 500자 이하만...">
-                </textarea>
+                    placeholder="메모장 500자 이하만..."></textarea>
 
 				<br><br>
 				<input class="basic_button" type="button" value="메모 업로드" onclick="memoWriteForm();">
