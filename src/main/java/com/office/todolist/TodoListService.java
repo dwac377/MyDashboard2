@@ -21,7 +21,7 @@ public class TodoListService {
 		String listWord = request.getParameter("listWord");
 		
 		HttpSession session = request.getSession();
-		String SignedMemberId = String.valueOf(session.getAttribute("signinedMemberId"));
+		String SignedMemberId = String.valueOf(session.getAttribute("signinedMemId"));
 		
 		TodoListDto todoListDto = new TodoListDto(listWord, SignedMemberId);
 		
@@ -32,7 +32,7 @@ public class TodoListService {
 
 	public List<TodoListDto> getMyList(HttpServletRequest request, HttpServletResponse response) {
 		
-		String signinedMemberId = String.valueOf(request.getSession().getAttribute("signinedMemberId"));
+		String signinedMemberId = String.valueOf(request.getSession().getAttribute("signinedMemId"));
 		
 		List<TodoListDto> myList = todoListDao.selectListByMemId(signinedMemberId);
 		
@@ -46,7 +46,7 @@ public class TodoListService {
 		int listNo = Integer.parseInt(request.getParameter("listNo"));
 
         String signinedMemberId = String.valueOf(
-                request.getSession().getAttribute("signinedMemberId"));
+                request.getSession().getAttribute("signinedMemId"));
 
         TodoListDto todoListDto =
                 todoListDao.selectTodoListByListNo(listNo, signinedMemberId);
@@ -62,7 +62,7 @@ public class TodoListService {
 	    String listWord = request.getParameter("listWord");
 
 	    HttpSession session = request.getSession();
-	    String signinedMemberId = String.valueOf(session.getAttribute("signinedMemberId"));
+	    String signinedMemberId = String.valueOf(session.getAttribute("signinedMemId"));
 
 	    TodoListDto todoListDto = new TodoListDto(listWord, signinedMemberId);
 	    todoListDto.setListNo(listNo);
@@ -78,7 +78,7 @@ public class TodoListService {
 
 	   
 	    HttpSession session = request.getSession();
-	    String signinedMemberId = String.valueOf(session.getAttribute("signinedMemberId"));
+	    String signinedMemberId = String.valueOf(session.getAttribute("signinedMemId"));
 
 	    int result = todoListDao.deleteTodoList(listNo, signinedMemberId);
 
@@ -92,7 +92,7 @@ public class TodoListService {
 
 	    HttpSession session = request.getSession();
 	    String signinedMemberId =
-	            String.valueOf(session.getAttribute("signinedMemberId"));
+	            String.valueOf(session.getAttribute("signinedMemId"));
 
 	    int result = todoListDao.updateCheckBox(
 	            listNo, checkBox, signinedMemberId
