@@ -65,12 +65,11 @@ public class DiaryController extends HttpServlet {
 			
 		case "/delete.diary":
 
-			
 			diaryService = new DiaryService(new DiaryDao());
-			
-			diaryService.DeleteDiary(request, response);
-			
-			nextPage = generateView("delete");
+
+		    diaryService.getMyDiaries(request, response);
+
+		    nextPage = generateView("delete");
 					
 			break;
 		

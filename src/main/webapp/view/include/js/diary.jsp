@@ -12,8 +12,8 @@
 		
 		} else {
 			form.submit();
-			
 		}
+	}
 		
 		const deleteForm = () => {
 			

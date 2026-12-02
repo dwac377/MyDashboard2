@@ -19,9 +19,9 @@ public class DiaryService {
 		String diaryWord = request.getParameter("diaryWord");
 		
 		HttpSession session = request.getSession();
-		String signinedMemberId = String.valueOf(session.getAttribute("signinedMemberId"));
+		String signinedMemId = String.valueOf(session.getAttribute("signinedMemId"));
 		
-		DiaryDto diaryDto = new DiaryDto(diaryWord, signinedMemberId);
+		DiaryDto diaryDto = new DiaryDto(diaryWord, signinedMemId);
 		
 		int result = diaryDao.insertNewDiary(diaryDto);
 		
@@ -29,39 +29,40 @@ public class DiaryService {
 		
 	}
 
-	public List<DiaryDto> getMyDiaries(HttpServletRequest request, HttpServletResponse response) {
-		
-		String signInedMemberId = String.valueOf(request.getSession().getAttribute("signinedMemberId"));
-		
-		List<DiaryDto> myDiaries = diaryDao.selectDiariesByMemId(signInedMemberId);
-		
-		request.setAttribute("myDiaries", myDiaries);
-		
-		return myDiaries;
-		
-	}
+	public List<DiaryDto> getMyDiaries(HttpServletRequest request,HttpServletResponse response) {
+
+		    String signinedMemId =(String) request.getSession().getAttribute("signinedMemId");
+
+		    System.out.println("로그인 회원 ID: " + signinedMemId);
+
+		    List<DiaryDto> myDiaries = diaryDao.selectDiariesByMemId(signinedMemId);
+
+		    request.setAttribute("myDiaries", myDiaries);
+
+		    return myDiaries;
+		}
 
 	public int DeleteDiary(HttpServletRequest request, HttpServletResponse response) {
 
-	    String signInedMemberId = String.valueOf(
-	        request.getSession().getAttribute("signinedMemberId")
+	    String signInedMemId = String.valueOf(
+	        request.getSession().getAttribute("signinedMemId")
 	    );
 
 	    int diaryNo = Integer.parseInt(request.getParameter("diaryNo"));
 
-	    int result = diaryDao.deleteDiary(diaryNo, signInedMemberId);
+	    int result = diaryDao.deleteDiary(diaryNo, signInedMemId);
 
 	    return result;
 	}
 
 	public int Delete(HttpServletRequest request, HttpServletResponse response) {
 		
-		String signInedMemberId = String.valueOf(
-		        request.getSession().getAttribute("signinedMemberId"));
+		String signInedMemId = String.valueOf(
+		        request.getSession().getAttribute("signinedMemId"));
 		
 		int diaryNo = Integer.parseInt(request.getParameter("diaryNo"));
 		
-		int result = diaryDao.deleteDiary(diaryNo, signInedMemberId);
+		int result = diaryDao.deleteDiary(diaryNo, signInedMemId);
 		
 		if (result > 0) {
 	        System.out.println("[MemberService] DELETE SUCCESS!!");
