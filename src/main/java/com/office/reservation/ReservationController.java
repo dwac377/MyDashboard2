@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
 
-@WebServlet("/ReservationController")
+@WebServlet("*.res")
 public class ReservationController extends HttpServlet {
 	private static final long serialVersionUID = 1L;
        
@@ -20,16 +20,26 @@ public class ReservationController extends HttpServlet {
         String contextPath = request.getContextPath();
         String command = requestURI.substring(contextPath.length());
         
-        ReservationService reservationService = null;   
+        iReservationService reservationService = null;   
         String nextPage = null;
         
         switch (command) {
 
-        case "/todolist_Write_form.lis":
+        case "/hairsalon_reservation_form.res":
 
-            nextPage = generateView("list_write_form");
+            nextPage = generateView("reservation_form");
 
             break;
+            
+        case "/hairsalon_reservation_confirm.res":
+        	
+        	reservationService = new ReservationServiceForHair(new ReservationDaoForHair());
+        	int resultForReservation = reservationService.reservationConfirm(request, response);
+        	
+            nextPage = generateView("reservation_view");
+
+            break;
+            
         }
         
         RequestDispatcher dispatcher =
@@ -51,3 +61,4 @@ public class ReservationController extends HttpServlet {
     }
 
 }
+
