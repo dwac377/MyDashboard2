@@ -20,36 +20,71 @@
 	}
 
 
+	// 메모 조회 팝업 열기
 	const openMemo = (button) => {
 
-		// 1. 클릭한 버튼을 감싸고 있는 li 태그 참조
-		const memo = button.closest("li");
+	    // 클릭한 버튼을 감싸고 있는 li 참조
+	    const memo = button.closest("li");
 
-		// 2. 버튼에 출력된 메모 제목 가져오기
-		const title = button.textContent.trim();
+	    // 제목, 본문, 메모 번호 추출
+	    const title = button.textContent.trim();
+	    const content = memo.querySelector(".memo_hidden").textContent;
+	    const memoNo = button.dataset.memoNo;
 
-		// 3. 같은 li 내부에 숨겨진 메모 본문 가져오기
-		const content = memo.querySelector(".memo_hidden").textContent;
+	    // 조회 영역에 제목과 본문 출력
+	    document.getElementById("modalTitle").textContent = title;
+	    document.getElementById("modalContent").textContent = content;
 
-		// 4. 팝업의 제목 출력
-		document.getElementById("modalTitle").textContent = title;
+	    // 삭제 form에 메모 번호 저장
+	    document.getElementById("deleteMemoNo").value = memoNo;
 
-		// 5. 팝업의 본문 출력
-		document.getElementById("modalContent").textContent = content;
-		
-		// 5. 선택한 메모 번호를 삭제
-		document.getElementById("deleteMemoNo").value = button.dataset.memoNo;
+	    // 수정 form에도 메모 번호 저장
+	    document.getElementById("modifyMemoNo").value = memoNo;
 
-		// 6. 모달 팝업 출력
-		document.getElementById("memoModal").showModal();
+	    // 조회 영역 출력, 수정 영역 숨기기
+	    document.getElementById("memoView").hidden = false;
+	    document.getElementById("memoEdit").hidden = true;
+
+	    // 팝업 열기
+	    document.getElementById("memoModal").showModal();
 	};
 
 
-// 메모 팝업 닫기
-const closeMemo = () => {
+	// 메모 수정 화면으로 전환
+	const openModify = () => {
 
-    document.getElementById("memoModal").close();
-};
+	    // 기존 메모 제목과 본문 추출
+	    const title = document.getElementById("modalTitle").textContent;
+	    const content = document.getElementById("modalContent").textContent;
+
+	    // 기존 데이터를 수정 입력란에 대입
+	    document.getElementById("modifyMemoTitle").value = title;
+	    document.getElementById("modifyMemoContent").value = content;
+
+	    // 조회 영역 숨기기
+	    document.getElementById("memoView").hidden = true;
+
+	    // 수정 영역 출력
+	    document.getElementById("memoEdit").hidden = false;
+	};
+
+
+	// 메모 수정 취소
+	const cancelModify = () => {
+
+	    // 수정 영역 숨기기
+	    document.getElementById("memoEdit").hidden = true;
+
+	    // 기존 조회 영역 출력
+	    document.getElementById("memoView").hidden = false;
+	};
+
+
+	// 메모 팝업 닫기
+	const closeMemo = () => {
+
+	    document.getElementById("memoModal").close();
+	};
 		 
 
     </script>

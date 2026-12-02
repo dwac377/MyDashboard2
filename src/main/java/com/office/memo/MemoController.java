@@ -122,12 +122,12 @@ public class MemoController extends HttpServlet {
 
 		    } else if (modifyResult == 0) {
 
-		        response.sendError(404, "삭제할 메모가 없습니다.");
+		        response.sendError(404, "수정할 메모가 없습니다.");
 		        return;
 
 		    } else {
 
-		        response.sendError(500, "메모 삭제 실패");
+		        response.sendError(500, "메모 수정 실패");
 		        return;
 		    }
 			

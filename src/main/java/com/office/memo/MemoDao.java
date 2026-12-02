@@ -157,7 +157,7 @@ public class MemoDao implements DatabaseInfo{
 		
 		Connection conn = null;
 		PreparedStatement pstmt = null;
-		int rs = -1;
+		int result = -1;
 		 
 		
 		try {
@@ -177,7 +177,7 @@ public class MemoDao implements DatabaseInfo{
 			pstmt.setInt(3, dto.getMemoNo());
 			pstmt.setString(4, dto.getMemId());
 			
-			rs = pstmt.executeUpdate();
+			result = pstmt.executeUpdate();
 			
 			
 		} catch (Exception e) {
@@ -195,7 +195,7 @@ public class MemoDao implements DatabaseInfo{
 			}
 		}
 		
-		return rs;
+		return result;
 	}
 
 

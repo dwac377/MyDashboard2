@@ -92,12 +92,12 @@ public class MemoService {
 		if (session == null) return -1;
 		
 		String memoTitle = request.getParameter("memoTitle");
-		String memoWriteForm = request.getParameter("memoContent");
+		String memoContent = request.getParameter("memoContent");
 		
 		String memId = (String) session.getAttribute("signinedMemId");
 		int memoNo = Integer.parseInt(request.getParameter("memoNo"));
 		
-		MemoDto dto = new MemoDto(memoNo, memId, memoTitle, memoWriteForm);
+		MemoDto dto = new MemoDto(memoNo, memId, memoTitle, memoContent);
 		
 
 		

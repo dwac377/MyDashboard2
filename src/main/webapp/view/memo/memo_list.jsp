@@ -60,43 +60,103 @@
             </c:choose>
 
 
-		<dialog id="memoModal">
-		
-		    <%-- 메모 제목 --%>
-		    <h2 id="modalTitle"></h2>
-		
-		    <%-- 메모 본문 --%>
-		    <div id="modalContent"></div>
-		
-		    <%-- 메모 삭제 요청을 서버에 전달할 form --%>
-		    <form action="${pageContext.request.contextPath}/memo_delete.memo"
-		          method="POST"
-		          onsubmit="return confirm('정말 삭제하시겠습니까?');">
-		
-		        <%-- 선택한 메모 번호를 저장하는 숨겨진 입력란 --%>
-		        <input type="hidden"
-		               name="memoNo"
-		               id="deleteMemoNo">
-		
-		        <%-- form 제출 버튼 --%>
-		        <button type="submit" class="basic_button">
-		
-		            삭제
-		
-		        </button>
-		
-		        <%-- 팝업 닫기 버튼 --%>
-		        <button type="button"
-		                class="basic_button"
-		                onclick="closeMemo()">
-		
-		            닫기
-		
-		        </button>
-		
-		    </form>
-		
-		</dialog>
+
+<dialog id="memoModal">
+
+    <%-- 기존 메모 조회 영역 --%>
+    <div id="memoView">
+
+        <h2 id="modalTitle"></h2>
+
+        <div id="modalContent"></div>
+
+        <%-- 기존 삭제 form --%>
+        <form action="${pageContext.request.contextPath}/memo_delete.memo"
+              method="POST"
+              onsubmit="return confirm('정말 삭제하시겠습니까?');">
+
+            <input type="hidden"
+                   name="memoNo"
+                   id="deleteMemoNo">
+
+            <%-- 수정 화면으로 전환 --%>
+            <button type="button"
+                    class="basic_button"
+                    onclick="openModify()">
+
+                수정
+
+            </button>
+
+            <button type="submit" class="basic_button">
+
+                삭제
+
+            </button>
+
+            <button type="button"
+                    class="basic_button"
+                    onclick="closeMemo()">
+
+                닫기
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <%-- 메모 수정 영역: 평소에는 숨겨 둠 --%>
+    <div id="memoEdit" hidden>
+
+        <h2>메모 수정</h2>
+
+        <%-- 수정된 데이터를 서버에 전달하는 form --%>
+        <form action="${pageContext.request.contextPath}/memo_modify.memo"
+              method="POST"
+              id="memoModifyForm">
+
+            <%-- 수정 대상 메모 번호 --%>
+            <input type="hidden"
+                   name="memoNo"
+                   id="modifyMemoNo">
+
+            <%-- 수정할 제목 --%>
+            <input type="text"
+                   class="basic_input"
+                   name="memoTitle"
+                   id="modifyMemoTitle"
+                   required>
+
+            <%-- 수정할 본문 --%>
+            <textarea class="basic_input"
+                      name="memoContent"
+                      id="modifyMemoContent"
+                      required></textarea>
+
+            <%-- 수정 요청 전송 --%>
+            <button type="submit" class="basic_button">
+
+                수정 완료
+
+            </button>
+
+            <%-- 기존 조회 화면으로 복귀 --%>
+            <button type="button"
+                    class="basic_button"
+                    onclick="cancelModify()">
+
+                취소
+
+            </button>
+
+        </form>
+
+    </div>
+
+</dialog>
+
 
             <a class="memo_write_link"
                href="${pageContext.request.contextPath}/memo_write_form.memo">

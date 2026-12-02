@@ -11,13 +11,10 @@
 <body>
 
 <c:choose>
-    <c:when test="${result > 0}">
-        <h1>메모 저장 성공</h1>
-    </c:when>
-
-    <c:otherwise>
+    <c:when test="${result < 0}">
         <h1>메모 저장 실패</h1>
-    </c:otherwise>
+        
+    </c:when>
 </c:choose>
 
 </body>
